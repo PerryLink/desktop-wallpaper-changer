@@ -1,0 +1,64 @@
+import pytest
+from unittest.mock import Mock, patch, MagicMock
+from pathlib import Path
+from wallpaper_changer.core import fetch_random_image, download_image, cleanup_cache
+
+
+def test_fetch_random_image_success():
+    mock_response = Mock()
+    mock_response.url = "https://images.unsplash.com/photo-abc123?w=1920&h=1080"
+    mock_response.raise_for_status = Mock()
+
+    with patch("requests.get", return_value=mock_response) as mock_get:
+        url = fetch_random_image("nature")
+        assert url == "https://images.unsplash.com/photo-abc123?w=1920&h=1080"
+        mock_get.assert_called_once()
+
+
+def test_fetch_random_image_network_error():
+    import requests
+
+    with patch("requests.get", side_effect=requests.ConnectionError("no network")):
+        with pytest.raises(requests.ConnectionError):
+            fetch_random_image("nature")
+
+
+def test_download_image_success(tmp_path):
+    mock_response = Mock()
+    mock_response.content = b"fake_image_data"
+    mock_response.raise_for_status = Mock()
+
+    with patch("requests.get", return_value=mock_response):
+        save_path = tmp_path / "test.jpg"
+        download_image("https://example.com/image.jpg", save_path)
+        assert save_path.exists()
+        assert save_path.read_bytes() == b"fake_image_data"
+
+
+def test_cleanup_cache_removes_old_files(tmp_path):
+    import time
+
+    for i in range(15):
+        f = tmp_path / f"wallpaper_{i:02d}.jpg"
+        f.write_bytes(b"x")
+        time.sleep(0.01)
+
+    cleanup_cache(tmp_path, keep=10)
+    remaining = list(tmp_path.glob("*.jpg"))
+    assert len(remaining) == 10
+
+
+def test_cleanup_cache_keeps_newest(tmp_path):
+    import time
+
+    files = []
+    for i in range(5):
+        f = tmp_path / f"wallpaper_{i:02d}.jpg"
+        f.write_bytes(f"content_{i}".encode())
+        files.append(f)
+        time.sleep(0.01)
+
+    cleanup_cache(tmp_path, keep=3)
+    remaining = sorted(tmp_path.glob("*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True)
+    assert len(remaining) == 3
+    assert remaining[0].name == "wallpaper_04.jpg"
