@@ -59,6 +59,8 @@ def test_cleanup_cache_keeps_newest(tmp_path):
         time.sleep(0.01)
 
     cleanup_cache(tmp_path, keep=3)
-    remaining = sorted(tmp_path.glob("*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True)
+    remaining = sorted(
+        tmp_path.glob("*.jpg"), key=lambda p: p.stat().st_mtime, reverse=True
+    )
     assert len(remaining) == 3
     assert remaining[0].name == "wallpaper_04.jpg"

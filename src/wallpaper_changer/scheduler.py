@@ -53,9 +53,12 @@ def _install_windows_task(interval: str) -> None:
     cmd = [
         "schtasks",
         "/create",
-        "/tn", "WallpaperChanger",
-        "/tr", f'"{script_path}" change',
-        "/sc", schedule,
+        "/tn",
+        "WallpaperChanger",
+        "/tr",
+        f'"{script_path}" change',
+        "/sc",
+        schedule,
         "/f",
     ]
     subprocess.run(cmd, check=True)
