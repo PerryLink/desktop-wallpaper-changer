@@ -2,8 +2,9 @@
 name = "wallpaper-changer"
 version = "0.1.0"
 description = "自动从 Unsplash 下载并设置桌面壁纸"
-authors = ["Your Name <you@example.com>"]
+authors = ["PerryLink <novelnexusai@outlook.com>"]
 readme = "README.md"
+license = "Apache-2.0"
 packages = [{include = "wallpaper_changer", from = "src"}]
 
 [tool.poetry.dependencies]

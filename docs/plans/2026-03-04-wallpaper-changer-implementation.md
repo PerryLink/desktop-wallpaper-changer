@@ -25,7 +25,7 @@
 name = "wallpaper-changer"
 version = "0.1.0"
 description = "自动从 Unsplash 下载并设置桌面壁纸"
-authors = ["Your Name <you@example.com>"]
+authors = ["PerryLink <novelnexusai@outlook.com>"]
 readme = "README.md"
 packages = [{include = "wallpaper_changer", from = "src"}]
 
@@ -92,7 +92,7 @@ __version__ = "0.1.0"
 
 **Step 5: 安装依赖**
 
-运行: `cd /d/100project/89-desktop-wallpaper-changer && poetry install`
+运行: `cd ./ && poetry install`
 预期: 成功安装所有依赖
 
 **Step 6: 提交**

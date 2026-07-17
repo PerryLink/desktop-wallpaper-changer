@@ -23,6 +23,25 @@ def test_fetch_random_image_network_error():
             fetch_random_image("nature")
 
 
+def test_fetch_random_image_http_error_falls_back_to_picsum():
+    import requests
+
+    mock_response = Mock()
+    mock_response.raise_for_status = Mock(side_effect=requests.HTTPError("503"))
+
+    with patch("requests.get", return_value=mock_response):
+        url = fetch_random_image("nature", "1280x720")
+        assert url == "https://picsum.photos/1280/720"
+
+
+def test_parse_resolution_invalid_falls_back_to_default():
+    from wallpaper_changer.core import _parse_resolution
+
+    assert _parse_resolution("1280x720") == (1280, 720)
+    assert _parse_resolution("bad") == (1920, 1080)
+    assert _parse_resolution("0x1080") == (1920, 1080)
+
+
 def test_download_image_success(tmp_path):
     mock_response = Mock()
     mock_response.content = b"fake_image_data"

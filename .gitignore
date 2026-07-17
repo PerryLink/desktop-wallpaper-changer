@@ -8,3 +8,19 @@ build/
 *.egg-info/
 .venv/
 venv/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# 环境变量
+.env
+.env.local
+
+# 日志
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db

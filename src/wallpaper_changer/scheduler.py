@@ -10,6 +10,9 @@ INTERVAL_SECONDS = {"1h": 3600, "1d": 86400}
 
 def install_scheduler(interval: str = "1h") -> None:
     """安装系统定时任务"""
+    if interval not in INTERVAL_SECONDS:
+        raise ValueError(f"不支持的间隔: {interval} (可选: 1h, 1d)")
+
     system = platform.system()
 
     if system == "Windows":
@@ -47,7 +50,6 @@ def uninstall_scheduler() -> None:
 
 def _install_windows_task(interval: str) -> None:
     """创建 Windows 计划任务"""
-    script_path = Path(sys.executable).parent / "Scripts" / "wallpaper.exe"
     schedule = INTERVAL_MAP_WINDOWS.get(interval, "HOURLY")
 
     cmd = [
@@ -56,7 +58,7 @@ def _install_windows_task(interval: str) -> None:
         "/tn",
         "WallpaperChanger",
         "/tr",
-        f'"{script_path}" change',
+        f'"{sys.executable}" -m wallpaper_changer change',
         "/sc",
         schedule,
         "/f",

@@ -22,6 +22,21 @@ def test_install_scheduler_windows_daily(mock_run, mock_platform):
     assert "DAILY" in cmd
 
 
+@patch("platform.system", return_value="Windows")
+@patch("subprocess.run")
+def test_install_scheduler_windows_uses_module_entry_point(mock_run, mock_platform):
+    install_scheduler("1h")
+    cmd = mock_run.call_args[0][0]
+    task_command = cmd[cmd.index("/tr") + 1]
+    assert "-m wallpaper_changer change" in task_command
+
+
+@patch("platform.system", return_value="Windows")
+def test_install_scheduler_rejects_unknown_interval(mock_platform):
+    with pytest.raises(ValueError, match="2h"):
+        install_scheduler("2h")
+
+
 @patch("platform.system", return_value="Darwin")
 @patch("subprocess.run")
 def test_install_scheduler_macos(mock_run, mock_platform, tmp_path):

@@ -3,11 +3,26 @@ from pathlib import Path
 
 
 def fetch_random_image(query: str = "nature", resolution: str = "1920x1080") -> str:
-    """从 Unsplash source 获取随机图片 URL"""
+    """从 Unsplash source 获取随机图片 URL；源不可用时回退到 Picsum。"""
     url = "https://source.unsplash.com/random/{}/{}".format(resolution, query)
-    response = requests.get(url, allow_redirects=True, timeout=15)
-    response.raise_for_status()
-    return response.url
+    try:
+        response = requests.get(url, allow_redirects=True, timeout=15)
+        response.raise_for_status()
+        return response.url
+    except requests.HTTPError:
+        width, height = _parse_resolution(resolution)
+        return f"https://picsum.photos/{width}/{height}"
+
+
+def _parse_resolution(resolution: str) -> tuple[int, int]:
+    """解析 1920x1080 形式的图片尺寸，非法时回退到 1920x1080。"""
+    try:
+        width, height = (int(part) for part in resolution.lower().split("x", 1))
+        if width <= 0 or height <= 0:
+            raise ValueError
+        return width, height
+    except (AttributeError, ValueError):
+        return 1920, 1080
 
 
 def download_image(url: str, save_path: Path) -> None:
