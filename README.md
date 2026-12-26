@@ -2,7 +2,7 @@
 
 > Automatically download high-quality wallpapers from Unsplash and set them as your desktop background.
 
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/PerryLink/desktop-wallpaper-changer)
 
@@ -22,7 +22,7 @@
 **Install**
 
 ```bash
-pip install wallpaper-changer
+pip install git+https://github.com/PerryLink/desktop-wallpaper-changer.git
 ```
 
 **Change wallpaper immediately**
@@ -103,7 +103,7 @@ desktop-wallpaper-changer/
 
 ## Tech Stack
 
-- **Python 3.8+**
+- **Python 3.10+**
 - [Click](https://click.palletsprojects.com/) — CLI framework
 - [Requests](https://requests.readthedocs.io/) — HTTP client for Unsplash API
 - [Poetry](https://python-poetry.org/) — dependency management and packaging
@@ -120,7 +120,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 > 自动从 Unsplash 下载高质量壁纸并设置为桌面背景。
 
-[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/PerryLink/desktop-wallpaper-changer)
 
@@ -140,7 +140,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 **安装**
 
 ```bash
-pip install wallpaper-changer
+pip install git+https://github.com/PerryLink/desktop-wallpaper-changer.git
 ```
 
 **立即更换壁纸**
@@ -221,7 +221,7 @@ desktop-wallpaper-changer/
 
 ## 技术栈
 
-- **Python 3.8+**
+- **Python 3.10+**
 - [Click](https://click.palletsprojects.com/) — CLI 框架
 - [Requests](https://requests.readthedocs.io/) — Unsplash API HTTP 客户端
 - [Poetry](https://python-poetry.org/) — 依赖管理与打包

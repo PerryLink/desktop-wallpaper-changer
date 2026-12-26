@@ -19,7 +19,9 @@ def change():
         config = Config()
 
         click.echo("正在获取随机壁纸...")
-        url = fetch_random_image(config.query, config.resolution)
+        url = fetch_random_image(
+            config.query, config.resolution, config.unsplash_api_key
+        )
 
         click.echo("正在下载图片...")
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")

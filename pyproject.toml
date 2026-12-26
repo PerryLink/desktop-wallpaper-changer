@@ -8,7 +8,7 @@ license = "Apache-2.0"
 packages = [{include = "wallpaper_changer", from = "src"}]
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.10"
 requests = "^2.31.0"
 click = "^8.1.0"
 

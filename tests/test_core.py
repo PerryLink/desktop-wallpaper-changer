@@ -34,6 +34,26 @@ def test_fetch_random_image_http_error_falls_back_to_picsum():
         assert url == "https://picsum.photos/1280/720"
 
 
+def test_fetch_random_image_uses_unsplash_api_when_key_is_configured():
+    api_response = Mock()
+    api_response.raise_for_status = Mock()
+    api_response.json.return_value = {
+        "urls": {"raw": "https://images.unsplash.com/photo-abc"}
+    }
+
+    with patch("requests.get", return_value=api_response) as mock_get:
+        url = fetch_random_image("nature", "1280x720", api_key="test-key")
+
+    assert url == (
+        "https://images.unsplash.com/photo-abc"
+        "?auto=format&fit=crop&w=1280&h=720"
+    )
+    assert mock_get.call_args.kwargs["headers"] == {
+        "Authorization": "Client-ID test-key"
+    }
+    assert mock_get.call_args.kwargs["params"]["query"] == "nature"
+
+
 def test_parse_resolution_invalid_falls_back_to_default():
     from wallpaper_changer.core import _parse_resolution
 
